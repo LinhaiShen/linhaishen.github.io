@@ -44,28 +44,30 @@
       title = $this.attr('data-title'),
       offset = $this.offset();
 
-    if ($('#' + id).length){
-      var box = $('#' + id);
-
-      if (box.hasClass('on')){
+    var box = $(document.getElementById(id));
+    if (box.length) {
+      if (box.hasClass('on')) {
         box.removeClass('on');
         return;
       }
     } else {
-      var html = [
-        '<div id="' + id + '" class="article-share-box">',
-          '<input class="article-share-input" value="' + url + '">',
-          '<div class="article-share-links">',
-            '<a href="https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodedUrl + '" class="article-share-twitter" target="_blank" title="Twitter"></a>',
-            '<a href="https://www.facebook.com/sharer.php?u=' + encodedUrl + '" class="article-share-facebook" target="_blank" title="Facebook"></a>',
-            '<a href="http://pinterest.com/pin/create/button/?url=' + encodedUrl + '" class="article-share-pinterest" target="_blank" title="Pinterest"></a>',
-            '<a href="https://www.linkedin.com/shareArticle?mini=true&url=' + encodedUrl + '" class="article-share-linkedin" target="_blank" title="LinkedIn"></a>',
-          '</div>',
-        '</div>'
-      ].join('');
-
-      var box = $(html);
-
+      box = $('<div>', { id: id, class: 'article-share-box' });
+      $('<input>', { class: 'article-share-input', readonly: true }).val(url).appendTo(box);
+      var links = $('<div>', { class: 'article-share-links' }).appendTo(box);
+      [
+        ['twitter', 'Twitter', 'https://twitter.com/intent/tweet?text=' + encodeURIComponent(title) + '&url=' + encodedUrl],
+        ['facebook', 'Facebook', 'https://www.facebook.com/sharer.php?u=' + encodedUrl],
+        ['pinterest', 'Pinterest', 'https://pinterest.com/pin/create/button/?url=' + encodedUrl],
+        ['linkedin', 'LinkedIn', 'https://www.linkedin.com/shareArticle?mini=true&url=' + encodedUrl]
+      ].forEach(function(link) {
+        $('<a>', {
+          href: link[2],
+          class: 'article-share-' + link[0],
+          target: '_blank',
+          rel: 'noopener noreferrer',
+          title: link[1]
+        }).appendTo(links);
+      });
       $('body').append(box);
     }
 
@@ -77,7 +79,7 @@
     }).addClass('on');
   }).on('click', '.article-share-box', function(e){
     e.stopPropagation();
-  }).on('click', '.article-share-box-input', function(){
+  }).on('click', '.article-share-input', function(){
     $(this).select();
   }).on('click', '.article-share-box-link', function(e){
     e.preventDefault();
@@ -93,9 +95,14 @@
 
       var alt = this.alt;
 
-      if (alt) $(this).after('<span class="caption">' + alt + '</span>');
+      if (alt) $(this).after($('<span>', { class: 'caption' }).text(alt));
 
-      $(this).wrap('<a href="' + this.src + '" data-fancybox=\"gallery\" data-caption="' + alt + '"></a>')
+      if (!/^https?:$/i.test(new URL(this.src, document.baseURI).protocol)) return;
+      $(this).wrap($('<a>', {
+        href: this.src,
+        'data-fancybox': 'gallery',
+        'data-caption': $('<span>').text(alt).html()
+      }));
     });
 
     $(this).find('.fancybox').each(function(){

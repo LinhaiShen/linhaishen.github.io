@@ -6,3 +6,9 @@ node_modules/
 public/
 .deploy*/
 nohup.out
+
+# Never commit local secrets.
+.env
+.env.*
+!.env.example
+_config.local.yml

@@ -13,7 +13,7 @@ timezone: 'Asia/Shanghai'
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: http://linhaishen.github.io
+url: https://linhaishen.github.io
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
@@ -95,21 +95,9 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: landscape
 
-# Deployment
-## Docs: https://hexo.io/docs/deployment.html
-deploy:
-  type: git
-  repo: git@github.com:LinhaiShen/linhaishen.github.io.git
-  branch: master
 
 search:
   path: search.xml
   field: post
   content: true
 
-# hexo-admin authentification
-admin:
-  username: admin
-  password_hash: $2a$10$SliQRg7.uznnmZqw2kxnkO0KPv.lhawSQJXx1JsG6E6bVhM8kq1SC
-  secret: it's password
-  deployCommand: './hexo-d.sh'
