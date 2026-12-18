@@ -13,7 +13,7 @@ timezone: 'Asia/Shanghai'
 
 # URL
 ## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
-url: http://linhaishen.github.io
+url: https://linhaishen.github.io
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:
@@ -95,12 +95,6 @@ ignore:
 ## Themes: https://hexo.io/themes/
 theme: landscape
 
-# Deployment
-## Docs: https://hexo.io/docs/deployment.html
-deploy:
-  type: git
-  repo: git@github.com:LinhaiShen/linhaishen.github.io.git
-  branch: master
 
 search:
   path: search.xml
